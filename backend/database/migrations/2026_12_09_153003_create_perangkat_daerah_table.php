@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('perangkat_daerah', function (Blueprint $table) {
             $table->id();
+            $table->string('nama');
+            $table->string('kode', 20)->unique();
+            $table->enum('jenis', ['dinas', 'badan', 'kecamatan'])->index();
             $table->timestamps();
         });
     }

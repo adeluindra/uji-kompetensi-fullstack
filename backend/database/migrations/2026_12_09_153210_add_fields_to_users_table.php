@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+        $table->string('username')->unique()->after('name');
+            $table->enum('peran', ['admin', 'developer', 'operator'])->default('operator')->index();
+            $table->foreignId('perangkat_daerah_id')->nullable()
+                ->constrained('perangkat_daerah')->restrictOnDelete();
         });
     }
 
@@ -22,7 +25,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropConstrainedForeignId('perangkat_daerah_id');
+            $table->dropColumn(['username', 'peran']);
         });
     }
 };
