@@ -10,4 +10,5 @@
         | {{ auth()->user()->perangkatDaerah->nama }}
     @endif
 </p>
+<a href="{{ route('permintaan.index') }}" class="btn btn-primary">Lihat Daftar Permintaan</a>
 @endsection

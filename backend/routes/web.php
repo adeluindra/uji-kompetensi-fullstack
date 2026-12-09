@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LampiranController;
+use App\Http\Controllers\PermintaanController;
 
 Route::redirect('/', '/login');
 
@@ -14,8 +16,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
 
-    // SEMENTARA: hanya untuk menguji middleware, akan dihapus di langkah berikutnya
-    Route::get('/uji/admin', fn () => 'Halaman khusus admin')->middleware('peran:admin');
-    Route::get('/uji/developer', fn () => 'Halaman khusus developer')->middleware('peran:developer');
-    Route::get('/uji/operator', fn () => 'Halaman khusus operator')->middleware('peran:operator');
+    Route::get('/permintaan', [PermintaanController::class, 'index'])->name('permintaan.index');
+
+    // Hanya operator yang boleh mengajukan, mengubah, dan menghapus
+    Route::middleware('peran:operator')->group(function () {
+        Route::get('/permintaan/buat', [PermintaanController::class, 'create'])->name('permintaan.create');
+        Route::post('/permintaan', [PermintaanController::class, 'store'])->name('permintaan.store');
+        Route::get('/permintaan/{permintaan}/edit', [PermintaanController::class, 'edit'])->name('permintaan.edit');
+        Route::put('/permintaan/{permintaan}', [PermintaanController::class, 'update'])->name('permintaan.update');
+        Route::delete('/permintaan/{permintaan}', [PermintaanController::class, 'destroy'])->name('permintaan.destroy');
+    });
+
+    Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show'])->name('permintaan.show');
+    Route::get('/lampiran/{lampiran}', [LampiranController::class, 'unduh'])->name('lampiran.unduh');
 });

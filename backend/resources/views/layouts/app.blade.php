@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Sistem Permintaan') | Diskominfo</title>
     <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    @stack('gaya')
 </head>
 <body class="bg-light">
 @auth
@@ -15,7 +16,12 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menuUtama">
-            <span class="navbar-text me-auto">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('permintaan.index') }}">Daftar Permintaan</a>
+                </li>
+            </ul>
+            <span class="navbar-text me-md-3">
                 {{ auth()->user()->name }} ({{ auth()->user()->peran }})
             </span>
             <form method="POST" action="{{ route('logout') }}" class="d-flex">
@@ -28,6 +34,9 @@
 @endauth
 
 <main class="container py-4">
+    @if (session('sukses'))
+        <div class="alert alert-success">{{ session('sukses') }}</div>
+    @endif
     @yield('isi')
 </main>
 
