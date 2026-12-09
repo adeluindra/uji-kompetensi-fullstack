@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LampiranController;
 use App\Http\Controllers\PermintaanController;
+use App\Http\Controllers\StatusController;
 
 Route::redirect('/', '/login');
 
@@ -28,5 +29,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show'])->name('permintaan.show');
+    Route::post('/permintaan/{permintaan}/status', [StatusController::class, 'ubah'])->name('permintaan.status');
     Route::get('/lampiran/{lampiran}', [LampiranController::class, 'unduh'])->name('lampiran.unduh');
 });

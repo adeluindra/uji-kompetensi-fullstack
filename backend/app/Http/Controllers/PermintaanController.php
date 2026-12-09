@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use App\Models\User;
+use App\Services\PermintaanStatusService;
 
 class PermintaanController extends Controller
 {
@@ -69,13 +71,19 @@ class PermintaanController extends Controller
             ->with('sukses', 'Permintaan berhasil diajukan dengan nomor ' . $permintaan->nomor . '.');
     }
 
-    public function show(Permintaan $permintaan): View
+    public function show(Request $request, Permintaan $permintaan, PermintaanStatusService $service): View
     {
         Gate::authorize('view', $permintaan);
 
         $permintaan->load(['perangkatDaerah', 'pemohon', 'developer', 'lampiran', 'riwayat.user']);
 
-        return view('permintaan.show', compact('permintaan'));
+        $aksi = $service->aksiTersedia($permintaan, $request->user());
+
+        $daftarDeveloper = $request->user()->peran === 'admin'
+            ? User::where('peran', 'developer')->orderBy('name')->get(['id', 'name'])
+            : collect();
+
+        return view('permintaan.show', compact('permintaan', 'aksi', 'daftarDeveloper'));
     }
 
     public function edit(Permintaan $permintaan): View
