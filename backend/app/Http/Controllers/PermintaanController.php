@@ -20,7 +20,9 @@ class PermintaanController extends Controller
     {
         $user = $request->user();
 
-        $query = Permintaan::with(['perangkatDaerah', 'developer'])->latest();
+        $query = Permintaan::with(['perangkatDaerah', 'developer'])
+            ->dapatDilihat($user)
+            ->latest();
 
         // Pembatasan data di level query, bukan di tampilan.
         if ($user->peran === 'operator') {

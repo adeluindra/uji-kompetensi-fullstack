@@ -43,4 +43,14 @@ class Permintaan extends Model
     {
         return $this->hasMany(Lampiran::class);
     }
+
+    public function scopeDapatDilihat($query, User $user)
+    {
+        return match ($user->peran) {
+            'admin' => $query,
+            'operator' => $query->where('perangkat_daerah_id', $user->perangkat_daerah_id),
+            'developer' => $query->where('developer_id', $user->id),
+            default => $query->whereRaw('1 = 0'),
+        };
+    }
 }
