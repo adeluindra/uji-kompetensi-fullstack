@@ -16,6 +16,18 @@
 
 <div class="card shadow-sm">
     <div class="card-body table-responsive">
+        <div class="row g-2 mb-3">
+            <div class="col-12 col-md-4">
+                <label for="filterStatus" class="form-label mb-1">Filter status</label>
+                <select id="filterStatus" class="form-select form-select-sm">
+                    <option value="">Semua status</option>
+                    @foreach (['diajukan', 'diverifikasi', 'ditolak', 'disetujui', 'dikerjakan', 'selesai'] as $st)
+                        <option value="{{ ucfirst($st) }}">{{ ucfirst($st) }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
         <table id="tabelPermintaan" class="table table-striped table-hover align-middle w-100">
             <thead>
                 <tr>
@@ -54,7 +66,7 @@
 <script src="{{ asset('vendor/datatables/dataTables.bootstrap5.min.js') }}"></script>
 <script>
 $(function () {
-    $('#tabelPermintaan').DataTable({
+    const tabel = $('#tabelPermintaan').DataTable({
         order: [[6, 'desc']],
         columnDefs: [{ orderable: false, targets: -1 }],
         language: {
@@ -66,6 +78,10 @@ $(function () {
             zeroRecords: 'Data tidak ditemukan',
             paginate: { first: 'Awal', last: 'Akhir', next: 'Berikutnya', previous: 'Sebelumnya' }
         }
+    });
+
+    $('#filterStatus').on('change', function () {
+        tabel.column(4).search(this.value).draw();
     });
 });
 </script>

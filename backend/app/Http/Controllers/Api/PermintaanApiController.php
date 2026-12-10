@@ -37,10 +37,10 @@ class PermintaanApiController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Daftar permintaan.',
+            'message' => 'Data permintaan berhasil diambil',
             'data' => $halaman->getCollection()->map(fn ($p) => $this->ringkas($p))->values(),
             'meta' => [
-                'current_page' => $halaman->currentPage(),
+                'page' => $halaman->currentPage(),
                 'per_page' => $halaman->perPage(),
                 'total' => $halaman->total(),
                 'last_page' => $halaman->lastPage(),
@@ -63,7 +63,6 @@ class PermintaanApiController extends Controller
             'message' => 'Detail permintaan.',
             'data' => $this->ringkas($permintaan) + [
                 'deskripsi' => $permintaan->deskripsi,
-                'target_tanggal' => $permintaan->target_tanggal?->format('Y-m-d'),
                 'pemohon' => $permintaan->pemohon->name,
                 'developer' => $permintaan->developer?->name,
                 'lampiran' => $permintaan->lampiran->map(fn ($l) => [
@@ -94,6 +93,8 @@ class PermintaanApiController extends Controller
             'prioritas' => $p->prioritas,
             'perangkat_daerah' => $p->perangkatDaerah?->nama,
             'dibuat_pada' => $p->created_at->toIso8601String(),
+            'target_tanggal' => $p->target_tanggal?->format('Y-m-d'),
+            'updated_at' => $p->updated_at->toIso8601String(),
         ];
     }
 }

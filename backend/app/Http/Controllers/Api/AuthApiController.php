@@ -20,7 +20,9 @@ class AuthApiController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        $user = User::where('username', $data['username'])->first();
+        $user = User::where('username', $data['username'])
+            ->orWhere('email', $data['username'])
+            ->first();
 
         if (!$user || !Hash::check($data['password'], $user->password)) {
             return response()->json([

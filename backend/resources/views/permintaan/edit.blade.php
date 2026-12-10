@@ -6,7 +6,7 @@
 <h1 class="h4 mb-3">Ubah Permintaan {{ $permintaan->nomor }}</h1>
 <div class="card shadow-sm">
     <div class="card-body">
-        <form method="POST" action="{{ route('permintaan.update', $permintaan) }}" enctype="multipart/form-data" novalidate>
+        <form method="POST" action="{{ route('permintaan.update', $permintaan) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             @include('permintaan._form')
