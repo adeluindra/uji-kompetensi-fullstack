@@ -20,7 +20,18 @@
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('permintaan.index') }}">Daftar Permintaan</a>
+                </li>\
+
+                @if (auth()->user()->peran === 'admin')
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Data Master</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('master.pengguna.index') }}">Pengguna</a></li>
+                        <li><a class="dropdown-item" href="{{ route('master.perangkat.index') }}">Perangkat Daerah</a></li>
+                    </ul>
                 </li>
+                @endif
+
             </ul>
             <span class="navbar-text me-md-3">
                 {{ auth()->user()->name }} ({{ auth()->user()->peran }})
@@ -37,6 +48,9 @@
 <main class="container py-4">
     @if (session('sukses'))
         <div class="alert alert-success">{{ session('sukses') }}</div>
+    @endif
+    @if (session('galat'))
+        <div class="alert alert-danger">{{ session('galat') }}</div>
     @endif
     @yield('isi')
 </main>

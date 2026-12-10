@@ -6,6 +6,8 @@ use App\Http\Controllers\LampiranController;
 use App\Http\Controllers\PermintaanController;
 use App\Http\Controllers\StatusController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Master\PenggunaController;
+use App\Http\Controllers\Master\PerangkatDaerahController;
 
 Route::redirect('/', '/login');
 
@@ -32,4 +34,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/permintaan/{permintaan}', [PermintaanController::class, 'show'])->name('permintaan.show');
     Route::post('/permintaan/{permintaan}/status', [StatusController::class, 'ubah'])->name('permintaan.status');
     Route::get('/lampiran/{lampiran}', [LampiranController::class, 'unduh'])->name('lampiran.unduh');
+
+    Route::middleware('peran:admin')->prefix('master')->name('master.')->group(function () {
+    Route::resource('perangkat-daerah', PerangkatDaerahController::class)
+        ->parameters(['perangkat-daerah' => 'perangkatDaerah'])
+        ->except('show')->names('perangkat');
+
+    Route::resource('pengguna', PenggunaController::class)
+        ->parameters(['pengguna' => 'pengguna'])
+        ->except('show')->names('pengguna');
+    });
 });
